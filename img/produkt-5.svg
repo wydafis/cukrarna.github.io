@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+  <rect width="640" height="480" fill="#F8F1E4"/>
+  <g transform="translate(320.0,211.2) scale(1.0)" fill="#8E030E" opacity="0.35">
+    <path d="M-70 -10 L-55 70 L55 70 L70 -10 Z"/>
+    <path d="M-80 -10 Q-95 -50 -50 -60 Q-40 -100 0 -85 Q40 -100 50 -60 Q95 -50 80 -10 Z"/>
+    <circle cx="0" cy="-105" r="12"/>
+  </g>
+  <text x="320.0" y="422.4" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#2B211E">Zástupný obrázek: laskonka</text>
+</svg>
