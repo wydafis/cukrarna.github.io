@@ -134,6 +134,15 @@ if (window.location.hash !== '') {
   zamekDo = Date.now() + 1000;
 }
 
+// Kdo má v systému vypnuté animace, tomu se video v Aktualitách samo nespustí
+// (může si ho pustit tlačítkem v ovládání videa).
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('video[autoplay]').forEach(function (video) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  });
+}
+
 /* ---------- 5. Objednávka jedlého papíru (objednavka-jedly-papir.html) ---------- */
 const objednavka = document.getElementById('objednavka-papir');
 

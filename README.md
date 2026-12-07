@@ -14,6 +14,7 @@ Statický web (HTML, CSS, vanilla JavaScript) bez závislostí a bez build kroku
 | `script.js` | menu, schovávání lišty, validace formuláře |
 | `galerie.js` | lightbox galerií (jen na stránkách kategorií) |
 | `img/` | obrázky; `img/katalog/<kategorie>/` fotky jednotlivých galerií |
+| `video/` | promo video v sekci Aktuality (`promocukrarna.mp4`) |
 
 Všechny cesty jsou relativní, takže web funguje v kořeni domény i v podsložce
 (`https://UZIVATEL.github.io/NAZEV-REPOZITARE/`).
@@ -37,5 +38,7 @@ Všechny cesty jsou relativní, takže web funguje v kořeni domény i v podslo�
 - Formulář objednávky data nikam neodesílá (jen je zkontroluje a zobrazí
   potvrzení). GitHub Pages neumí zpracovat formulář na serveru – pro skutečné
   odesílání by byla potřeba externí služba (např. Formspree).
-- Písma se načítají z Google Fonts, mapa z mapy.com a video z Facebooku –
-  vyžadují připojení k internetu.
+- Písma se načítají z Google Fonts a mapa z mapy.com – vyžadují připojení
+  k internetu.
+- Při nahrávání přes web GitHubu přetáhněte celé složky `img` a `video`,
+  ne jen soubory – jinak se ztratí cesty a obrázky/video se nezobrazí.

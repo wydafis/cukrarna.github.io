@@ -106,12 +106,18 @@
         <img src="img/aktuality1.jpg" width="600" height="797" loading="lazy"
              alt="Do 15. 12. přijímáme objednávky na vánoční zákusky">
 
-        <!-- Video vložené z Facebooku (reel), rozměry řeší style.css -->
+        <!-- Promo video ze složky video/ – přehrává se samo dokola.
+             muted je nutné, jinak prohlížeče automatické přehrávání zablokují;
+             playsinline = na iPhonu se nepřepne do celé obrazovky;
+             controls = návštěvník může video zastavit nebo zapnout zvuk. -->
         <div class="aktuality-video">
           <h3 class="nadpis-s-linkou">4.5.2026</h3>
-          <iframe src="https://www.facebook.com/plugins/video.php?height=713&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F978283628030626%2F&amp;show_text=false&amp;width=400&amp;t=0"
-                  width="400" height="713" title="Video z Facebooku Cukrárny Eliška" loading="lazy"
-                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+          <video src="video/promocukrarna.mp4" width="478" height="850"
+                 autoplay muted loop playsinline controls preload="metadata"
+                 aria-label="Promo video Cukrárny Eliška">
+            Váš prohlížeč nepodporuje přehrávání videa.
+            <a href="video/promocukrarna.mp4">Stáhnout video (MP4)</a>.
+          </video>
         </div>
       </div>
     </section>

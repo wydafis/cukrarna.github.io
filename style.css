@@ -72,7 +72,8 @@ a:hover {
 /* Viditelný fokus pro ovládání klávesnicí */
 a:focus-visible,
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+video:focus-visible {
   outline: 3px solid var(--text-main);
   outline-offset: 2px;
 }
@@ -360,17 +361,16 @@ address {
   margin-top: 1.25rem;
 }
 
-/* Šířka 400 px, výška se dopočítá podle poměru stran reelu (267 × 476),
-   takže je video vidět celé a na úzkých displejích se zmenší. */
-.aktuality-video iframe {
+/* Video na výšku (478 × 850): šířka nejvýše 400 px, výška se dopočítá
+   podle poměru stran, na úzkých displejích se video zmenší. */
+.aktuality-video video {
   display: block;
   width: 400px;
   max-width: 100%;
   height: auto;
-  aspect-ratio: 267 / 476;
+  aspect-ratio: 478 / 850;
   margin: 0 auto;
-  border: 0;
-  overflow: hidden;
+  background: var(--text-main); /* tmavá plocha, než se načte první snímek */
 }
 
 /* ===== 7. NADPIS S LINKOU, TLAČÍTKO ===== */
