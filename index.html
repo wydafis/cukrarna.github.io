@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cukrárna Eliška – dorty, zákusky a jedlý papír v Brně-Líšni</title>
+  <meta name="description" content="Tradiční cukrárna v Brně-Líšni: dorty na zakázku, klasické zákusky, vánoční cukroví a tisk na jedlý papír. Ondráčkova 14, Brno.">
+
+  <!-- Písma z Google Fonts: Marck Script (nadpisy) a Nunito (běžný text) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Sdílené styly a skript (stejné soubory používají i stránky katalogu) -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katalog.css"> <!-- karty kategorií v sekci Katalog -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Odkaz pro čtečky obrazovky a klávesnici: přeskočí hlavičku -->
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA (sticky, schovává se při scrollování dolů) ===== -->
+  <header class="site-header" id="hlavicka">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-text">Cukrárna Eliška</span>
+        <span class="logo-srdce" aria-hidden="true">&hearts;</span>
+      </a>
+
+      <!-- Hamburger tlačítko: viditelné jen na mobilu a jen když funguje JavaScript -->
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hlavni-menu">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list" id="hlavni-menu">
+          <li><a href="#cukrarna">Cukrárna</a></li>
+          <li><a href="#katalog">Katalog</a></li>
+          <li><a href="#jedly-papir">Jedlý papír</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main class="page" id="obsah">
+
+    <!-- 1. Hero banner -->
+    <section class="hero" aria-labelledby="hero-nadpis">
+      <img src="img/cukrarna-eliska-1024x683.webp" width="1000" height="360" fetchpriority="high"
+           alt="Vitrína cukrárny Eliška plná dortů a zákusků">
+      <div class="hero-text">
+        <h1 id="hero-nadpis">Cukrárna Eliška</h1>
+        <p>Dorty, zákusky a jedlý papír z Brna-Líšně</p>
+      </div>
+    </section>
+
+    <!-- 2. Otevírací doba + kontakt (CSS Grid, dva sloupce) -->
+    <div class="info-grid">
+      <section class="card" aria-labelledby="doba-nadpis">
+        <h2 id="doba-nadpis">Otevírací doba</h2>
+        <dl class="doba">
+          <div>
+            <dt>Pondělí – Sobota</dt>
+            <dd>8:00 – 17:30</dd>
+          </div>
+          <div>
+            <dt>Neděle a Svátky</dt>
+            <dd>13:00 – 17:30</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="card" aria-labelledby="kontakt-udaje-nadpis">
+        <h2 id="kontakt-udaje-nadpis">Kontakt</h2>
+        <address>
+          Ondráčkova 14,<br>
+          Brno 628 00<br>
+          <a href="https://mapy.com/cs/turisticka?source=firm&id=13360707&ds=1&x=16.6967508&y=49.2066678&z=17" target="_blank" rel="noopener noreferrer">Zobrazit na mapě</a>
+        </address>
+        <p>
+          <a href="tel:+420732976578">732 976 578</a><br>
+          <em>(pouze v pracovní době)</em>
+        </p>
+        <p>
+          <a href="mailto:cukrarky@atlas.cz">cukrarky@atlas.cz</a><br>
+          <em>(objednávky pouze osobně nebo telefonicky)</em>
+        </p>
+        <p>
+          <a class="facebook" href="https://www.facebook.com/cukrarnaUelisky" target="_blank" rel="noopener noreferrer">
+            <span class="facebook-ikona" aria-hidden="true">f</span>Náš facebook
+          </a>
+        </p>
+      </section>
+    </div>
+
+    <!-- 3. Aktuality: nejnovější nahoře, každá zpráva má datum jako nadpis s linkou -->
+    <section class="card card-soft" aria-labelledby="aktuality-nadpis">
+      <div class="aktuality-obsah">
+        <h2 id="aktuality-nadpis">Aktuality</h2>
+
+        <h3 class="nadpis-s-linkou">1.12.2026</h3>
+        <img src="img/aktuality1.jpg" width="600" height="943" loading="lazy"
+             alt="Do 15. 12. přijímáme objednávky na vánoční zákusky">
+
+        <!-- Video vložené z Facebooku (reel), rozměry řeší style.css -->
+        <div class="aktuality-video">
+          <h3 class="nadpis-s-linkou">4.5.2026</h3>
+          <iframe src="https://www.facebook.com/plugins/video.php?height=713&amp;href=https%3A%2F%2Fwww.facebook.com%2Freel%2F978283628030626%2F&amp;show_text=false&amp;width=400&amp;t=0"
+                  width="400" height="713" title="Video z Facebooku Cukrárny Eliška" loading="lazy"
+                  allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Cukrárna -->
+    <section class="card" id="cukrarna" aria-labelledby="cukrarna-nadpis">
+      <h2 id="cukrarna-nadpis">Cukrárna</h2>
+      <p>V naší cukrárně naleznete kvalitní, čerstvé cukrářské výrobky z vlastní výroby. Můžeme Vám nabídnout špičkovou italskou kávu Filicori Zecchini, kterou si můžete vzít i s sebou. Kávu připravujeme na špičkovém italském kávovaru Astoria Gloria. Samozřejmostí je připojení na internet a v neposlední řadě příjemná obsuha. V letním obdomí se můžete osvěžit kvalitní kopečkovou zmrzlinou a točenými nealko nápoji.</p>
+    </section>
+
+    <!-- 5. Katalog: přehled kategorií, každá karta vede na stránku s galerií (styly v katalog.css) -->
+    <section class="card" id="katalog" aria-labelledby="katalog-nadpis">
+      <h2 class="nadpis-s-linkou" id="katalog-nadpis">Katalog</h2>
+      <p>Upečeme Vám dorty, zákusky, cukroví a vše ostatní pro jakoukoli příležitost a přesně podle Vašich představ. Kvalitní suroviny a individuální přístup jsou pro nás základ. Ukázky našich výrobků si můžete prohlédnout v galeriích jednotlivých kategorií (obrázky jsou inspirativní). Pokud jste nenašli, co jste hledali, nebojte se nás kontaktovat a sdělit nám Vaši představu.</p>
+
+      <!-- Karty kategorií: 3 sloupce na desktopu, 2 na tabletu, 1 na mobilu -->
+      <!-- Náhledové fotky: img/katalog/<kategorie>/nahled.svg (stačí nahradit skutečnou fotkou) -->
+      <ul class="kategorie-grid">
+        <li>
+          <a class="kategorie-karta" href="klasicke-dorty.html">
+            <img src="img/katalog/klasicke-dorty/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Klasické dorty</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="detske-dorty.html">
+            <img src="img/katalog/detske-dorty/dort18.jpeg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Dětské dorty</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="netradicni-dorty.html">
+            <img src="img/katalog/netradicni-dorty/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Netradiční dorty</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="specialni-odlehcene-dorty.html">
+            <img src="img/katalog/specialni-odlehcene-dorty/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Speciální a odlehčené dorty</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="zakusky.html">
+            <img src="img/katalog/zakusky/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Zákusky</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="svatebni.html">
+            <img src="img/katalog/svatebni/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Na svatbu</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="krtiny-prijimani.html">
+            <img src="img/katalog/krtiny-prijimani/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Dorty na křtiny a 1. sv. přijímání</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="vanocni-cukrovi.html">
+            <img src="img/katalog/vanocni-cukrovi/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Vánoční cukroví</span>
+          </a>
+        </li>
+        <li>
+          <a class="kategorie-karta" href="jedly-papir.html">
+            <img src="img/katalog/jedly-papir/nahled.svg" width="800" height="600" loading="lazy" alt="">
+            <span class="kategorie-nazev">Jedlý papír</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 6. Jedlý papír + tabulka -->
+    <section class="card card-soft" id="jedly-papir" aria-labelledby="papir-nadpis">
+      <h2 id="papir-nadpis">Jedlý papír</h2>
+      <p>V naší cukrárně tiskneme na jedlý papír potravinářskými barvami. Obrázky z jedlého papíru na dorty Vám pomohou během chvíle připravit skvěle vypadající dort. 
+        Jedlý papír Vám vyrobíme na náš dort, případně je možné si objednat pouze papír. Maximální velikost tisku je A4. Papír lze stříhat do kruhu, či jiných tvarů.
+        Jedná se o jedlý papír potištěný potravinářskými barvami na speciální tiskárně.</p>
+      <p class="odsazeny">Pro lepší přilnavost k dortu se jedlá fotografie lepí speciálním dekoračním gelem.
+        Dojde ke zvýraznění barev a zvýšení kontrastu obrázku. Použití gelu není nutné, ale zvýrazní tištěný motiv a barvy jsou mnohem jasnější.</p>
+      <p class="odsazeny">Obrázky pro tisk posílejte na adresu <a href="mailto:cukrarky@atlas.cz">cukrarky@atlas.cz</a> ve formátu: JPG, PNG, PDF v odpovídající kvalitě požadované velikosti tisku.
+        Nejsme grafické studio a obrázky tiskneme, tak jak nám je pošlete. Drobné úpravy (tvar, doplnění nápisu či číslovky) jsou po domluvě možné. <b>Objednávejte minimálně dva dny předem.</b></p>
+      <p>
+        <a class="tlacitko" href="objednavka-jedly-papir.html">Objednat tisk jedlého papíru</a>
+      </p>
+
+      <!-- Ceník (stejná tabulka je i na objednavka-jedly-papir.html – při změně cen upravit obě) -->
+      <div class="tabulka-wrap">
+        <h2>Ceník</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">S dortem</th>
+              <th scope="col">Samostatně</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kulatý obrázek do Ø15 cm</th>
+              <td>50 Kč</td>
+              <td>65 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Kulatý obrázek do Ø21 cm</th>
+              <td>70 Kč</td>
+              <td>95 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Čtverec/obdelník do vel. A4</th>
+              <td>90 Kč</td>
+              <td>125 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Cupcake + vystřihovánky A4</th>
+              <td></td>
+              <td>125 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Úprava obrázku</th>
+              <td></td>
+              <td>30 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Lepidlo 50g (postačí na 20 cm obrázek)</th>
+              <td></td>
+              <td>30 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Lepidlo 80g (postačí na A4 obrázek)</th>
+              <td></td>
+              <td>50 Kč</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Dekorativní vodoznak košíčku (jen ozdoba, čtečky ho ignorují) -->
+      <svg class="kosicek" viewBox="0 0 100 110" aria-hidden="true" focusable="false">
+        <path d="M18 55 L26 100 Q27 105 32 105 L68 105 Q73 105 74 100 L82 55 Z" fill="currentColor"/>
+        <path d="M14 55 Q8 40 24 36 Q22 20 40 22 Q50 8 62 22 Q80 20 78 36 Q94 40 86 55 Z" fill="currentColor"/>
+        <circle cx="50" cy="10" r="6" fill="currentColor"/>
+      </svg>
+    </section>
+
+    <!-- 7. Kontakt -->
+    <section class="card" id="kontakt" aria-labelledby="kontakt-nadpis">
+      <h2 id="kontakt-nadpis">Kontakt</h2>
+
+      <!-- Adresa a kontaktní údaje -->
+      <div class="kontakt-blok">
+        <address>
+          Ondráčkova 14,<br>
+          Brno 628 00
+        </address>
+        <p><a href="tel:+420732976578">732 976 578</a><br>(jen v pracovní době)</p>
+        <p>
+          <a href="mailto:cukrarky@atlas.cz">cukrarky@atlas.cz</a><br>
+          <em>(objednávky pouze osobně nebo telefonicky)</em>
+        </p>
+        <p>
+          <a class="facebook" href="https://www.facebook.com/cukrarnaUelisky" target="_blank" rel="noopener noreferrer">
+            <span class="facebook-ikona" aria-hidden="true">f</span>Náš facebook
+          </a>
+        </p>
+      </div>
+
+      <!-- Otevírací doba -->
+      <div class="kontakt-blok">
+        <h3>Otevírací doba</h3>
+        <dl class="doba">
+          <div>
+            <dt>Pondělí – Sobota</dt>
+            <dd>8:00 – 17:30</dd>
+          </div>
+          <div>
+            <dt>Neděle a Svátky</dt>
+            <dd>13:00 – 17:30</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Mapa (vložená z mapy.com, poměr 16:9 řeší .mapa ve style.css) -->
+      <div class="kontakt-blok">
+        <div class="mapa">
+          <iframe src="https://mapy.com/s/fozujejola" title="Mapa – Cukrárna Eliška, Ondráčkova 14, Brno" loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <!-- Obchodní údaje -->
+      <div class="kontakt-blok">
+        <h3>Obchodní údaje</h3>
+        <p>
+          Cukrárna Eliška s.r.o.<br>
+          IČO: 14050056<br>
+          Ondráčkova 230/14<br>
+          628 00 Brno-Líšeň
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Cukrárna Eliška · Ondráčkova 14, Brno 628 00 · <a href="tel:+420732976578">732 976 578</a></p>
+  </footer>
+
+</body>
+</html>

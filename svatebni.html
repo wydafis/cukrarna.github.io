@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Svatební – katalog | Cukrárna Eliška</title>
+  <meta name="description" content="Svatební z Cukrárny Eliška v Brně-Líšni – galerie ukázek našich výrobků.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Společné styly a skript webu + styly a skript katalogu -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katalog.css">
+  <script src="script.js" defer></script>
+  <script src="galerie.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA (shodná s index.html) ===== -->
+  <header class="site-header" id="hlavicka">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-text">Cukrárna Eliška</span>
+        <span class="logo-srdce" aria-hidden="true">&hearts;</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hlavni-menu">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list" id="hlavni-menu">
+          <li><a href="index.html#cukrarna">Cukrárna</a></li>
+          <li><a href="index.html#katalog" aria-current="true">Katalog</a></li>
+          <li><a href="index.html#jedly-papir">Jedlý papír</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main class="page" id="obsah">
+    <section class="card katalog-uvod" aria-labelledby="kategorie-nadpis">
+      <a class="zpet-odkaz" href="index.html#katalog">&larr; Zpět do katalogu</a>
+      <h1 id="kategorie-nadpis">Svatební</h1>
+      <p>Patrové svatební dorty a svatební koláčky. Podobu dortu, barvy i chuť vyladíme společně na osobní schůzce v cukrárně.</p>
+
+      <!-- Galerie: obrázky v img/katalog/svatebni/ (1–6), po kliknutí se otevře lightbox (galerie.js) -->
+      <!-- ZÁSTUPNÉ OBRÁZKY: po nahrazení skutečnými fotkami upravit cesty (href i src) a texty alt -->
+      <ul class="galerie">
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/1.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/1.svg" width="800" height="600" loading="lazy"
+                   alt="Bílý třípatrový svatební dort s květy">
+              <figcaption>Svatební 1</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/2.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/2.svg" width="800" height="600" loading="lazy"
+                   alt="Dvoupatrový dort se zlatými detaily">
+              <figcaption>Svatební 2</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/3.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/3.svg" width="800" height="600" loading="lazy"
+                   alt="Svatební dort s čerstvými růžemi">
+              <figcaption>Svatební 3</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/4.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/4.svg" width="800" height="600" loading="lazy"
+                   alt="Naked cake s lesním ovocem">
+              <figcaption>Svatební 4</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/5.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/5.svg" width="800" height="600" loading="lazy"
+                   alt="Podnos se svatebními koláčky">
+              <figcaption>Svatební 5</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/svatebni/6.svg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/svatebni/6.svg" width="800" height="600" loading="lazy"
+                   alt="Svatební dort s figurkami novomanželů">
+              <figcaption>Svatební 6</figcaption>
+            </figure>
+          </a>
+        </li>
+      </ul>
+
+      <p class="centrovane">
+        <a class="tlacitko" href="index.html#katalog">Zpět do katalogu</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Cukrárna Eliška · Ondráčkova 14, Brno 628 00 · <a href="tel:+420732976578">732 976 578</a></p>
+  </footer>
+
+</body>
+</html>

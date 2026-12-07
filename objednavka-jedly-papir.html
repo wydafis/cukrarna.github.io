@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Objednávka tisku jedlého papíru | Cukrárna Eliška</title>
+  <meta name="description" content="Objednejte si tisk vlastního obrázku na jedlý papír v Cukrárně Eliška v Brně-Líšni. Ceník jedlého papíru.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katalog.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA (shodná s index.html) ===== -->
+  <header class="site-header" id="hlavicka">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-text">Cukrárna Eliška</span>
+        <span class="logo-srdce" aria-hidden="true">&hearts;</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hlavni-menu">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list" id="hlavni-menu">
+          <li><a href="index.html#cukrarna">Cukrárna</a></li>
+          <li><a href="index.html#katalog">Katalog</a></li>
+          <li><a href="index.html#jedly-papir" aria-current="true">Jedlý papír</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main class="page" id="obsah">
+    <section class="card katalog-uvod" aria-labelledby="objednavka-nadpis">
+      <a class="zpet-odkaz" href="jedly-papir.html">&larr; Zpět na jedlý papír</a>
+      <h1 id="objednavka-nadpis">Objednávka tisku jedlého papíru</h1>
+      <p>Pole označená hvězdičkou (*) jsou povinná. <b>Objednávejte minimálně dva dny předem.</b></p>
+
+      <!-- Formulář: kontrolu a potvrzení řeší script.js (část 5); data se zatím nikam neodesílají.
+           novalidate = vypne vestavěné bubliny prohlížeče, chyby vypisuje skript do <span class="chyba"> -->
+      <form class="formular-papir" id="objednavka-papir" novalidate>
+        <div class="pole">
+          <label for="op-jmeno">Vaše jméno *</label>
+          <input type="text" id="op-jmeno" name="jmeno" autocomplete="name" required>
+          <span class="chyba" id="op-jmeno-chyba" aria-live="polite"></span>
+        </div>
+
+        <div class="pole">
+          <label for="op-telefon">Váš telefon *</label>
+          <input type="tel" id="op-telefon" name="telefon" autocomplete="tel" required>
+          <span class="chyba" id="op-telefon-chyba" aria-live="polite"></span>
+        </div>
+
+        <div class="pole">
+          <label for="op-email">Váš e-mail *</label>
+          <input type="email" id="op-email" name="email" autocomplete="email" required>
+          <span class="chyba" id="op-email-chyba" aria-live="polite"></span>
+        </div>
+
+        <div class="pole">
+          <label for="op-vyzvednuti">Datum vyzvednutí *</label>
+          <input type="date" id="op-vyzvednuti" name="datum_vyzvednuti" required>
+          <span class="chyba" id="op-vyzvednuti-chyba" aria-live="polite"></span>
+        </div>
+
+        <div class="pole">
+          <label for="op-dort">Datum objednávky dortu</label>
+          <input type="date" id="op-dort" name="datum_dortu">
+        </div>
+
+        <div class="pole">
+          <label for="op-foto">Vlastní foto <span class="normalni">(.jpg, .png, .doc, .docx)</span></label>
+          <input type="file" id="op-foto" name="foto" accept=".jpg,.jpeg,.png,.doc,.docx">
+        </div>
+
+        <fieldset class="pole pole-volba">
+          <legend>Tvar obrázku *</legend>
+          <div class="volby">
+            <label><input type="radio" name="tvar" value="kruh" checked> Kruh</label>
+            <label><input type="radio" name="tvar" value="ctverec-obdelnik"> Čtverec/obdélník</label>
+          </div>
+        </fieldset>
+
+        <div class="pole">
+          <label for="op-prumer">Průměr <em class="normalni">(max. 21 cm)</em> *</label>
+          <div class="pole-jednotka">
+            <input type="number" id="op-prumer" name="prumer" min="1" max="21" step="0.5" inputmode="decimal" required>
+            <span>cm</span>
+          </div>
+          <span class="chyba" id="op-prumer-chyba" aria-live="polite"></span>
+        </div>
+
+        <div class="pole pole-zaskrtavatko">
+          <input type="checkbox" id="op-lepidlo50" name="lepidlo" value="50g">
+          <label for="op-lepidlo50">Lepidlo 50g <span class="normalni">(postačí na 20cm obrázek)</span></label>
+        </div>
+
+        <div class="pole pole-zaskrtavatko">
+          <input type="checkbox" id="op-lepidlo80" name="lepidlo" value="80g">
+          <label for="op-lepidlo80">Lepidlo 80g <span class="normalni">(postačí na A4 obrázek)</span></label>
+        </div>
+
+        <button class="tlacitko-odeslat" type="submit">Odeslat objednávku</button>
+        <p class="formular-status" id="op-status" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Ceník (kopie tabulky ze sekce Jedlý papír na index.html – při změně cen upravit obě) -->
+    <section class="card card-soft" aria-labelledby="cenik-nadpis">
+      <div class="tabulka-wrap">
+        <h2 id="cenik-nadpis">Ceník</h2>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">S dortem</th>
+              <th scope="col">Samostatně</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Kulatý obrázek do Ø15 cm</th>
+              <td>50 Kč</td>
+              <td>65 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Kulatý obrázek do Ø21 cm</th>
+              <td>70 Kč</td>
+              <td>95 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Čtverec/obdelník do vel. A4</th>
+              <td>90 Kč</td>
+              <td>125 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Cupcake + vystřihovánky A4</th>
+              <td></td>
+              <td>125 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Úprava obrázku</th>
+              <td></td>
+              <td>30 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Lepidlo 50g (postačí na 20 cm obrázek)</th>
+              <td></td>
+              <td>30 Kč</td>
+            </tr>
+            <tr>
+              <th scope="row">Lepidlo 80g (postačí na A4 obrázek)</th>
+              <td></td>
+              <td>50 Kč</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Cukrárna Eliška · Ondráčkova 14, Brno 628 00 · <a href="tel:+420732976578">732 976 578</a></p>
+  </footer>
+
+</body>
+</html>

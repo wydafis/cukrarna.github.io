@@ -1,0 +1,680 @@
+/* ==========================================================
+   Cukrárna Eliška – sdílené styly pro všechny stránky (katalog má navíc katalog.css)
+   Obsah:
+   1. Proměnné (barevná paleta, písma)
+   2. Základ (reset, body, odkazy)
+   3. Hlavička a navigace (sticky, hamburger)
+   4. Rozložení stránky a karty
+   5. Sekce Kontakt (bloky, mapa)
+   6. Hero, otevírací doba, aktuality
+   7. Nadpis s linkou, tlačítko
+   8. Jedlý papír (tabulka, košíček)
+   9. Formulář objednávky jedlého papíru
+  10. Patička
+  11. Responzivita a omezený pohyb
+   ========================================================== */
+
+/* ===== 1. PROMĚNNÉ ===== */
+:root {
+  --bg-page: #FFFFFA;        /* Porcelain – hlavní pozadí */
+  --bg-card: #F8F1E4;        /* Old Lace – karty a sekce */
+  --accent-olive: #BFBD00;   /* Old Gold – logo, tlačítka menu */
+  --brand-red: #8E030E;      /* Blood Red – nadpisy, odkazy, linky */
+  --bg-accent-soft: #EFE0DC; /* narůžovělé sekce (Aktuality, Jedlý papír) */
+  --text-main: #2B211E;      /* tmavý text */
+
+  --font-nadpisy: "Marck Script", "Brush Script MT", cursive;
+  --font-text: "Nunito", "Open Sans", Arial, sans-serif;
+
+  --vyska-listy: 72px;       /* výška horní lišty, používá scroll-margin-top */
+  --radius: 14px;            /* zaoblení rohů karet a obrázků */
+  --stin: 0 0 18px rgba(43, 33, 30, 0.2);
+}
+
+/* ===== 2. ZÁKLAD ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth; /* plynulý dojezd na kotvu */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  /* tapeta s třešněmi – opakuje se po celé stránce, barva je záloha před načtením */
+  background-color: var(--bg-card);
+  background-image: url("img/pozadi.jpg");
+  background-repeat: repeat;
+  background-size: 1200px auto;
+}
+
+/* Obrázky se nikdy nerozjedou přes šířku rodiče */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--brand-red);
+}
+
+a:hover {
+  text-decoration-thickness: 3px;
+}
+
+/* Viditelný fokus pro ovládání klávesnicí */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--text-main);
+  outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-nadpisy);
+  font-weight: 400;
+  color: var(--brand-red);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: 2.3rem;
+  margin: 0 0 0.5rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+
+p {
+  margin: 0 0 0.9rem;
+}
+
+/* Odstavec odsazený na prvním řádku (text o jedlém papíru) */
+.odsazeny {
+  text-indent: 2em;
+}
+
+/* Cíle kotev: odsazení shora podle výšky lišty, aby sekce nezmizela pod ní */
+[id] {
+  scroll-margin-top: calc(var(--vyska-listy) + 1rem);
+}
+
+/* Odkaz "Přeskočit na obsah" je vidět jen při fokusu */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 200;
+  padding: 0.6rem 1rem;
+  background: var(--text-main);
+  color: #fff;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ===== 3. HLAVIČKA A NAVIGACE ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: transform 0.3s ease;
+}
+
+/* Třídu "skryta" přidává script.js při scrollování dolů */
+.site-header.skryta {
+  transform: translateY(-100%);
+}
+
+.header-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1000px;
+  min-height: var(--vyska-listy);
+  margin: 0 auto;
+  padding: 0 1rem 0 0;
+  background: var(--bg-page);
+  box-shadow: var(--stin);
+}
+
+/* Logo jako olivový štítek s vykrojeným koncem */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: stretch;
+  padding: 0.5rem 2.6rem 0.5rem 1.4rem;
+  background: var(--accent-olive);
+  color: var(--text-main);
+  font-family: var(--font-nadpisy);
+  font-size: 2.1rem;
+  line-height: 1;
+  text-decoration: none;
+  clip-path: polygon(0 0, 100% 0, 92% 50%, 100% 100%, 0 100%);
+}
+
+.logo-srdce {
+  color: var(--brand-red);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.35rem 1rem;
+  background: var(--accent-olive);
+  color: var(--text-main);   /* tmavý text kvůli kontrastu na olivové */
+  font-family: var(--font-nadpisy);
+  font-size: 1.3rem;
+  text-decoration: none;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(43, 33, 30, 0.3);
+}
+
+/* Najetí myší a aktuální sekce (na podstránkách aria-current="true") */
+.nav-list a:hover,
+.nav-list a[aria-current="true"] {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+/* Hamburger tlačítko je ve výchozím stavu skryté */
+.menu-toggle {
+  display: none;
+  padding: 0.45rem 0.9rem;
+  background: var(--accent-olive);
+  color: var(--text-main);
+  font: 700 1rem var(--font-text);
+  border: 2px solid var(--text-main);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== 4. ROZLOŽENÍ STRÁNKY A KARTY ===== */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--bg-page);
+  box-shadow: var(--stin);
+}
+
+.card {
+  position: relative; /* kvůli absolutně umístěnému košíčku v sekci Jedlý papír */
+  padding: 1.25rem 1.5rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+}
+
+.card-soft {
+  background: var(--bg-accent-soft);
+}
+
+/* Odstavec s vycentrovaným obsahem (tlačítko „Zpět do katalogu“) */
+.centrovane {
+  margin: 1.25rem 0 0;
+  text-align: center;
+}
+
+/* ===== 5. SEKCE KONTAKT ===== */
+/* Bloky oddělené tenkou šedou linkou */
+.kontakt-blok {
+  padding: 1.5rem 0;
+}
+
+.kontakt-blok + .kontakt-blok {
+  border-top: 1px solid rgba(43, 33, 30, 0.2);
+}
+
+.kontakt-blok:last-child {
+  padding-bottom: 0;
+}
+
+.kontakt-blok h3 {
+  margin-bottom: 0.8rem;
+}
+
+/* Odkaz na Facebook s ikonkou „f“ */
+.facebook {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.facebook-ikona {
+  font-weight: 700;
+  font-family: Arial, sans-serif;
+}
+
+/* Náhled mapy (responzivní, poměr 16:9) */
+.mapa {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius);
+  box-shadow: var(--stin);
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* ===== 6. HERO, OTEVÍRACÍ DOBA, AKTUALITY ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.hero img {
+  display: block;
+  width: 100%;
+}
+
+/* Tmavý přechod zespodu, aby byl bílý text čitelný na jakékoli fotce */
+.hero-text {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 3rem 1.5rem 1.2rem;
+  color: #fff;
+  background: linear-gradient(to top, rgba(43, 33, 30, 0.8), rgba(43, 33, 30, 0));
+}
+
+.hero-text h1 {
+  margin: 0;
+  color: #fff;
+  font-size: 3rem;
+}
+
+.hero-text p {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* Otevírací doba a kontakt vedle sebe (na mobilu pod sebou) */
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Seznam otevírací doby (<dl>): den tučně, čas pod ním */
+.doba {
+  margin: 0;
+}
+
+.doba div {
+  margin-bottom: 0.9rem;
+}
+
+.doba dt {
+  font-weight: 700;
+}
+
+.doba dd {
+  margin: 0;
+}
+
+address {
+  margin-bottom: 0.9rem;
+  font-style: normal;
+}
+
+/* Aktuality: svislá červená linka vlevo */
+.aktuality-obsah {
+  padding-left: 1rem;
+  border-left: 4px solid var(--brand-red);
+  text-align: center;
+}
+
+.aktuality-video {
+  margin-top: 1.25rem;
+}
+
+/* Šířka 400 px, výška se dopočítá podle poměru stran reelu (267 × 476),
+   takže je video vidět celé a na úzkých displejích se zmenší. */
+.aktuality-video iframe {
+  display: block;
+  width: 400px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 267 / 476;
+  margin: 0 auto;
+  border: 0;
+  overflow: hidden;
+}
+
+/* ===== 7. NADPIS S LINKOU, TLAČÍTKO ===== */
+/* Nadpis s vodorovnou červenou linkou vpravo */
+.nadpis-s-linkou {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nadpis-s-linkou::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--brand-red);
+}
+
+/* Červené zaoblené tlačítko (odkaz) */
+.tlacitko {
+  display: inline-block;
+  padding: 0.7rem 1.5rem;
+  background: var(--brand-red);
+  color: #fff;
+  font: 700 1rem var(--font-text);
+  text-decoration: none;
+  border: 2px solid var(--brand-red);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tlacitko:hover {
+  background: var(--bg-page);
+  color: var(--brand-red);
+}
+
+/* ===== 8. JEDLÝ PAPÍR ===== */
+/* Obal tabulky: na úzkém displeji se tabulka posouvá vodorovně */
+.tabulka-wrap {
+  max-width: 640px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-page);
+}
+
+th,
+td {
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  border: 1px solid #b9a9a3;
+}
+
+thead th {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+tbody th {
+  background: var(--bg-card);
+}
+
+/* Dekorativní košíček v pravém dolním rohu */
+.kosicek {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1rem;
+  width: 110px;
+  height: auto;
+  color: var(--brand-red);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* ===== 9. FORMULÁŘ OBJEDNÁVKY JEDLÉHO PAPÍRU ===== */
+.formular-papir {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 1.5rem 1.75rem;
+  background: #f4f4f4;
+  border-radius: var(--radius);
+}
+
+/* Jedno pole formuláře: popisek, vstup a chybová hláška pod sebou */
+.pole {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.pole label {
+  font-weight: 700;
+}
+
+.pole input[type="text"],
+.pole input[type="email"],
+.pole input[type="tel"],
+.pole input[type="date"],
+.pole input[type="file"] {
+  width: 100%;
+  padding: 0.45rem 0.6rem;
+  background: #fff;
+  color: var(--text-main);
+  font: 1rem var(--font-text);
+  border: 1px solid #c8c8c8;
+  border-radius: 0;
+}
+
+/* Chybně vyplněné pole (atribut nastavuje script.js) */
+.pole [aria-invalid="true"] {
+  border-color: var(--brand-red);
+}
+
+.chyba {
+  color: var(--brand-red);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* Doplňující text v popisku (např. „(max. 21 cm)“) není tučný */
+.normalni {
+  font-weight: 400;
+}
+
+/* Skupina přepínačů – fieldset bez rámečku */
+.pole-volba {
+  padding: 0;
+  border: 0;
+}
+
+.pole-volba legend {
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+}
+
+.volby {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+}
+
+.volby label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 400;
+}
+
+.volby input,
+.pole-zaskrtavatko input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--brand-red);
+}
+
+/* Číslo + jednotka „cm“ vedle sebe */
+.pole-jednotka {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pole-jednotka input {
+  width: 6rem;
+  padding: 0.45rem 0.6rem;
+  font: 1rem var(--font-text);
+  border: 1px solid #c8c8c8;
+}
+
+/* Zaškrtávátko vlevo, popisek vpravo */
+.pole-zaskrtavatko {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tlacitko-odeslat {
+  padding: 0.65rem 1.4rem;
+  background: var(--accent-olive);
+  color: var(--text-main); /* tmavý text kvůli kontrastu (bílý na olivové je špatně čitelný) */
+  font: 700 1rem var(--font-text);
+  border: 2px solid var(--accent-olive);
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.tlacitko-odeslat:hover {
+  background: #a3a100;
+  border-color: #a3a100;
+}
+
+/* Potvrzení po odeslání – zobrazí se, jen když obsahuje text */
+.formular-status:not(:empty) {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--bg-page);
+  border-left: 4px solid var(--accent-olive);
+  font-weight: 700;
+}
+
+/* ===== 10. PATIČKA ===== */
+.site-footer {
+  max-width: 1000px;
+  margin: 1rem auto 0;
+  padding: 1.2rem 1.5rem;
+  background: var(--brand-red);
+  color: #fff;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0.2rem 0;
+}
+
+.site-footer a {
+  color: #fff;
+}
+
+/* ===== 11. RESPONZIVITA ===== */
+/* Mobil */
+@media (max-width: 760px) {
+  :root {
+    --vyska-listy: 60px;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    font-size: 1.7rem;
+  }
+
+  /* Hamburger menu funguje jen s JavaScriptem (třídu "js" přidává script.js).
+     Bez JS se odkazy jen zalomí pod logo.
+     Tlačítko odsadíme doprava; mezera mezi položkami lišty se ruší,
+     protože <nav> s vysunutým menu za tlačítkem zabírá jen nulovou šířku. */
+  .js .header-inner {
+    column-gap: 0;
+  }
+
+  .js .menu-toggle {
+    display: inline-block;
+    margin-left: auto;
+  }
+
+  .js .nav-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    padding: 0.8rem 1rem 1rem;
+    background: var(--bg-page);
+    box-shadow: 0 6px 10px rgba(43, 33, 30, 0.25);
+  }
+
+  .js .site-header.menu-otevrene .nav-list {
+    display: flex;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 2rem;
+  }
+
+  .hero-text h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+
+  .kosicek {
+    display: none;
+  }
+}
+
+/* Malý mobil: menší vnitřní okraj karet */
+@media (max-width: 560px) {
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* Uživatelé, kteří nechtějí animace */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

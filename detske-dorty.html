@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dětské dorty – katalog | Cukrárna Eliška</title>
+  <meta name="description" content="Dětské dorty z Cukrárny Eliška v Brně-Líšni – galerie ukázek našich výrobků.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&amp;family=Nunito:wght@400;700&amp;display=swap" rel="stylesheet">
+
+  <!-- Společné styly a skript webu + styly a skript katalogu -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="katalog.css">
+  <script src="script.js" defer></script>
+  <script src="galerie.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <!-- ===== HLAVIČKA (shodná s index.html) ===== -->
+  <header class="site-header" id="hlavicka">
+    <div class="header-inner">
+      <a class="logo" href="index.html">
+        <span class="logo-text">Cukrárna Eliška</span>
+        <span class="logo-srdce" aria-hidden="true">&hearts;</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hlavni-menu">
+        <span aria-hidden="true">&#9776;</span> Menu
+      </button>
+
+      <nav aria-label="Hlavní navigace">
+        <ul class="nav-list" id="hlavni-menu">
+          <li><a href="index.html#cukrarna">Cukrárna</a></li>
+          <li><a href="index.html#katalog" aria-current="true">Katalog</a></li>
+          <li><a href="index.html#jedly-papir">Jedlý papír</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== HLAVNÍ OBSAH ===== -->
+  <main class="page" id="obsah">
+    <section class="card katalog-uvod" aria-labelledby="kategorie-nadpis">
+      <a class="zpet-odkaz" href="index.html#katalog">&larr; Zpět do katalogu</a>
+      <h1 id="kategorie-nadpis">Dětské dorty</h1>
+      <p>Barevné dorty pro malé oslavence – s oblíbenými postavičkami, zvířátky nebo číslicí věku. Motiv rádi zpracujeme i z jedlého papíru.</p>
+
+      <!-- Galerie: fotky v img/katalog/detske-dorty/ (dort1–dort18.jpeg), po kliknutí se otevře lightbox (galerie.js) -->
+      <ul class="galerie">
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort1.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort1.jpeg" width="800" height="600" loading="lazy"
+                   alt="Krémový dort s Pikachu v kšiltovce, pokébalem, basketbalovými míči, nápisem BERTÍK a číslicí 6 s postavičkami Pokémon">
+              <figcaption>Dětské dorty 1</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort2.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort2.jpeg" width="800" height="600" loading="lazy"
+                   alt="Čokoládový dort s hokejistou a logem Vegas Golden Knights, číslicí 15, modrými karamelovými střepy a čokoládovou polevou">
+              <figcaption>Dětské dorty 2</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort3.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort3.jpeg" width="800" height="600" loading="lazy"
+                   alt="Světle modrý krémový dort se Stitchem z jedlého papíru, nápisem TAMI, barevným posypem a cukrovými mušlemi">
+              <figcaption>Dětské dorty 3</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort4.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort4.jpeg" width="800" height="600" loading="lazy"
+                   alt="Zelený fondánový dort se třemi dinosaury, dřevěnou cedulkou s nápisem JONÁŠEK, číslicí 3 v rozbitém vajíčku a čokoládovým vejcem v hnízdě">
+              <figcaption>Dětské dorty 4</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort5.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort5.jpeg" width="800" height="600" loading="lazy"
+                   alt="Světle modrý fondánový dort s modelovaným králíčkem Bingem, balónky s číslicí 3, nápisem MIKI, obláčky a kytičkami">
+              <figcaption>Dětské dorty 5</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort6.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort6.jpeg" width="800" height="600" loading="lazy"
+                   alt="Bílo-modrý krémový dort s postavičkami Bluey a Bingo, duhou, číslicí 2, makronkami a zlatými kuličkami">
+              <figcaption>Dětské dorty 6</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort7.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort7.jpeg" width="800" height="600" loading="lazy"
+                   alt="Krémový dort s modelovaným SpongeBobem a Patrikem, nápisem PETŘÍK, číslicí 4 a mořskými řasami a korály na modrém přechodu">
+              <figcaption>Dětské dorty 7</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort8.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort8.jpeg" width="800" height="600" loading="lazy"
+                   alt="Krémový dort jako staveniště s hračkami bagrů a nakladačů, dopravními kužely, značkami a hromadou drobenky místo hlíny">
+              <figcaption>Dětské dorty 8</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort9.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort9.jpeg" width="800" height="600" loading="lazy"
+                   alt="Fialový dort Wednesday s čokoládovou polevou, netopýry, Věcí, měsícem, zlatým nápisem NATY a číslicí 9">
+              <figcaption>Dětské dorty 9</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort10.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort10.jpeg" width="800" height="600" loading="lazy"
+                   alt="Dort s obrázkem Prasátka Peppy a rodiny z jedlého papíru, zdobený jahodami, borůvkami, malinami, mochyní a čokoládou">
+              <figcaption>Dětské dorty 10</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort11.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort11.jpeg" width="800" height="600" loading="lazy"
+                   alt="Pirátský dort s pirátskou lodí a kapitánem Jackem Sparrowem z jedlého papíru, zlatými mincemi, mušlemi a palmovými listy">
+              <figcaption>Dětské dorty 11</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort12.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort12.jpeg" width="800" height="600" loading="lazy"
+                   alt="Bílý krémový dort s logem BMW, modrým autem z jedlého papíru, kostkovanými vlajkami a pneumatikami">
+              <figcaption>Dětské dorty 12</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort13.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort13.jpeg" width="800" height="600" loading="lazy"
+                   alt="Bílý dort ve tvaru kočičky se zavřenýma očima, oušky, tlapkami, fousky, krémovými kytičkami a makronkami">
+              <figcaption>Dětské dorty 13</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort14.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort14.jpeg" width="800" height="600" loading="lazy"
+                   alt="Dort s logem Realu Madrid, cedulkou Jindra 9, čerstvým ovocem a čokoládovými fotbalovými míči">
+              <figcaption>Dětské dorty 14</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort15.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort15.jpeg" width="800" height="600" loading="lazy"
+                   alt="Fondánový dort ve tvaru usměvavé berušky s mašličkou a tykadly">
+              <figcaption>Dětské dorty 15</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort16.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort16.jpeg" width="800" height="600" loading="lazy"
+                   alt="Bílo-modrý dort k prvním narozeninám s modelovaným medvídkem, číslicí 1, srdíčky, kytičkami a nápisem ŠTĚPÁNEK">
+              <figcaption>Dětské dorty 16</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort17.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort17.jpeg" width="800" height="600" loading="lazy"
+                   alt="Bílo-modrý dort pro hráče s chlapcem u počítače, ovladačem, sluchátky, hranolky, nápisem SEBÍK a červenou číslicí 12">
+              <figcaption>Dětské dorty 17</figcaption>
+            </figure>
+          </a>
+        </li>
+        <li>
+          <a class="galerie-odkaz" href="img/katalog/detske-dorty/dort18.jpeg">
+            <figure class="galerie-obrazek">
+              <img src="img/katalog/detske-dorty/dort18.jpeg" width="800" height="600" loading="lazy"
+                   alt="Růžový fondánový dort s modelovaným jednorožcem, obláčky, duhou a jménem z barevných písmen na kytičkách">
+              <figcaption>Dětské dorty 18</figcaption>
+            </figure>
+          </a>
+        </li>
+      </ul>
+
+      <p class="centrovane">
+        <a class="tlacitko" href="index.html#katalog">Zpět do katalogu</a>
+      </p>
+    </section>
+  </main>
+
+  <!-- ===== PATIČKA ===== -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Cukrárna Eliška · Ondráčkova 14, Brno 628 00 · <a href="tel:+420732976578">732 976 578</a></p>
+  </footer>
+
+</body>
+</html>
