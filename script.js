@@ -91,6 +91,12 @@ hlavicka.addEventListener('focusin', function () {
 });
 
 /* ---------- 4. Kotvy ---------- */
+// Úvodní stránka má dvě adresy: ".../repozitar/" i ".../repozitar/index.html"
+// (např. na GitHub Pages). Pro porovnání je převedeme na stejný tvar.
+function normalizujCestu(cesta) {
+  return cesta.endsWith('/') ? cesta + 'index.html' : cesta;
+}
+
 // Kliknutí na odkaz s kotvou na stejné stránce: lišta se na 1 s zamkne.
 document.addEventListener('click', function (udalost) {
   const odkaz = udalost.target.closest('a[href*="#"]');
@@ -98,17 +104,13 @@ document.addEventListener('click', function (udalost) {
     return;
   }
   const adresa = new URL(odkaz.href);
-  if (adresa.pathname === window.location.pathname && adresa.hash !== '') {
+  if (normalizujCestu(adresa.pathname) === normalizujCestu(window.location.pathname) && adresa.hash !== '') {
     zamekDo = Date.now() + 1000;
     skrytHlavicku(false);
   }
 });
 
 // Logo na stránce, kam samo odkazuje (index.html): místo znovunačtení plynule odroluje nahoru.
-function normalizujCestu(cesta) {
-  return cesta.endsWith('/') ? cesta + 'index.html' : cesta;
-}
-
 document.querySelectorAll('a.logo').forEach(function (logo) {
   logo.addEventListener('click', function (udalost) {
     const adresa = new URL(logo.href);
